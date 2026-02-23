@@ -24,7 +24,7 @@ const Register = () => {
             return setError('Passwords do not match');
         }
         try {
-            await axios.post('http://localhost:5000/api/users/register', {
+            await axios.post('/api/users/register', {
                 fullName: formData.fullName,
                 email: formData.email,
                 password: formData.password,

@@ -14,7 +14,7 @@ const Login = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const response = await axios.post('http://localhost:5000/api/users/login', { email, password });
+            const response = await axios.post('/api/users/login', { email, password });
             login(response.data.user, response.data.token);
             if (response.data.user.role === 'Doctor') {
                 navigate('/doctor/appointments');

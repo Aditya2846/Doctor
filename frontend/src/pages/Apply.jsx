@@ -19,7 +19,7 @@ const Apply = () => {
     useEffect(() => {
         const fetchDoctors = async () => {
             try {
-                const res = await axios.get('http://localhost:5000/api/users/doctors');
+                const res = await axios.get('/api/users/doctors');
                 setDoctors(res.data);
                 const depts = ['Cardiology', 'Orthopedics', 'Neurology', 'General Medicine'];
                 setDepartments(depts);
@@ -42,7 +42,7 @@ const Apply = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            await axios.post('http://localhost:5000/api/appointments/book',
+            await axios.post('/api/appointments/book',
                 { ...formData, department: selectedDept },
                 { headers: { Authorization: `Bearer ${token}` } }
             );

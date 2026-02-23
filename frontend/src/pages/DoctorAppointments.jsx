@@ -9,7 +9,7 @@ const DoctorAppointments = () => {
 
     const fetchAppointments = async () => {
         try {
-            const res = await axios.get('http://localhost:5000/api/appointments/doctor', {
+            const res = await axios.get('/api/appointments/doctor', {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setAppointments(res.data);
@@ -24,7 +24,7 @@ const DoctorAppointments = () => {
 
     const handleStatusChange = async (appointmentId, newStatus) => {
         try {
-            await axios.put('http://localhost:5000/api/appointments/status',
+            await axios.put('/api/appointments/status',
                 { appointmentId, status: newStatus },
                 { headers: { Authorization: `Bearer ${token}` } }
             );

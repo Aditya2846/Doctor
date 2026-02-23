@@ -14,7 +14,7 @@ const DoctorLogin = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const response = await axios.post('http://localhost:5000/api/users/login', { email, password });
+            const response = await axios.post('/api/users/login', { email, password });
 
             if (response.data.user.role !== 'Doctor') {
                 return setError('Access denied. This login is for doctors only.');

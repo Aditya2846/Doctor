@@ -10,7 +10,7 @@ const AcceptedAppointments = () => {
     useEffect(() => {
         const fetchAppointments = async () => {
             try {
-                const res = await axios.get('http://localhost:5000/api/appointments/doctor', {
+                const res = await axios.get('/api/appointments/doctor', {
                     headers: { Authorization: `Bearer ${token}` }
                 });
                 // Filter for only accepted appointments

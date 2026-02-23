@@ -9,7 +9,7 @@ const Appointments = () => {
     useEffect(() => {
         const fetchAppointments = async () => {
             try {
-                const res = await axios.get('http://localhost:5000/api/appointments/patient', {
+                const res = await axios.get('/api/appointments/patient', {
                     headers: { Authorization: `Bearer ${token}` }
                 });
                 setAppointments(res.data);
